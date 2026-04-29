@@ -388,61 +388,104 @@
     .preco .sub2 {
       color: var(--cinza);
       font-size: .95rem;
-      margin-bottom: 36px;
+      margin-bottom: 48px;
     }
 
-    .preco-box {
-      display: inline-block;
+    .planos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .plano {
       background: var(--verde);
-      border: 2px solid var(--ouro);
+      border: 1.5px solid #2d4030;
       border-radius: 16px;
-      padding: 40px 48px;
-      max-width: 420px;
-      width: 100%;
-      text-align: center;
+      padding: 36px 28px;
+      text-align: left;
+      position: relative;
+      transition: border-color .2s, transform .2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .plano:hover {
+      transform: translateY(-4px);
+    }
+
+    .plano.destaque {
+      border-color: var(--ouro);
+      box-shadow: 0 0 40px #c9a84c30;
+    }
+
+    .tag-popular {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ouro);
+      color: var(--verde);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 5px 16px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    .plano-nome {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ouro);
+      margin-bottom: 12px;
     }
 
     .de {
-      font-size: .9rem;
+      font-size: .85rem;
       color: var(--cinza);
       text-decoration: line-through;
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
 
     .valor {
       font-family: 'Playfair Display', serif;
-      font-size: 3.2rem;
+      font-size: 2.8rem;
       font-weight: 900;
       color: var(--ouro-claro);
       line-height: 1;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .valor sup {
-      font-size: 1.4rem;
+      font-size: 1.2rem;
       vertical-align: super;
     }
 
     .parcelamento {
-      font-size: .85rem;
+      font-size: .8rem;
       color: var(--cinza);
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .inclui-lista {
       list-style: none;
-      text-align: left;
       margin-bottom: 28px;
       display: flex;
       flex-direction: column;
       gap: 10px;
+      flex: 1;
     }
 
     .inclui-lista li {
-      font-size: .9rem;
+      font-size: .88rem;
       color: #c8bfaf;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 10px;
     }
 
@@ -453,30 +496,47 @@
       flex-shrink: 0;
     }
 
+    .inclui-lista li.nao {
+      opacity: .4;
+    }
+
+    .inclui-lista li.nao::before {
+      content: '✗';
+      color: var(--cinza);
+    }
+
     .btn-cta {
       display: block;
       width: 100%;
-      background: var(--ouro);
-      color: var(--verde);
+      background: #2d4030;
+      color: var(--branco);
       font-family: 'DM Sans', sans-serif;
       font-weight: 700;
-      font-size: 1.05rem;
-      padding: 17px;
+      font-size: .95rem;
+      padding: 15px;
       border-radius: 6px;
       text-decoration: none;
-      transition: transform .2s, box-shadow .2s;
-      box-shadow: 0 0 32px #c9a84c44;
+      text-align: center;
+      transition: background .2s, transform .2s;
     }
 
-    .btn-cta:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 0 50px #c9a84c77;
+    .btn-cta:hover { background: #3a5040; transform: translateY(-1px); }
+
+    .plano.destaque .btn-cta {
+      background: var(--ouro);
+      color: var(--verde);
+      box-shadow: 0 0 28px #c9a84c44;
+    }
+
+    .plano.destaque .btn-cta:hover {
+      box-shadow: 0 0 44px #c9a84c77;
     }
 
     .seguro {
-      margin-top: 14px;
+      margin-top: 24px;
       font-size: 12px;
       color: var(--cinza);
+      text-align: center;
     }
 
     /* ── FAQ ── */
@@ -557,7 +617,7 @@
     <h1>Saia das dívidas <span>sem pagar tudo<br>de uma vez</span></h1>
     <p class="sub">O passo a passo que milhares de brasileiros usam para negociar, reduzir e eliminar dívidas — mesmo sem ter dinheiro sobrando no fim do mês.</p>
     <a href="#preco" class="btn-hero">Quero sair das dívidas agora →</a>
-    <p class="garantia-nota">✓ Acesso imediato &nbsp;·&nbsp; ✓ Garantia de 7 dias &nbsp;·&nbsp; ✓ Apenas R$47</p>
+    <p class="garantia-nota">✓ Acesso imediato &nbsp;·&nbsp; ✓ Garantia de 7 dias &nbsp;·&nbsp; ✓ Sem burocracia</p>
   </section>
 
   <hr class="divisor" />
@@ -648,21 +708,59 @@
 
   <!-- PREÇO -->
   <section class="preco" id="preco">
-    <h2>Comece agora por apenas</h2>
-    <p class="sub2">Acesso imediato a todo o material</p>
-    <div class="preco-box">
-      <p class="de">De R$197</p>
-      <p class="valor"><sup>R$</sup>47</p>
-      <p class="parcelamento">ou 2x de R$24,50 no cartão</p>
-      <ul class="inclui-lista">
-        <li>Guia Método Quita (PDF)</li>
-        <li>Planilha de Negociação</li>
-        <li>Bônus: Script de Negociação</li>
-        <li>Garantia de 7 dias</li>
-      </ul>
-      <a href="#" class="btn-cta">Quero meu acesso agora →</a>
-      <p class="seguro">🔒 Pagamento seguro via Pix, cartão ou boleto</p>
+    <h2>Escolha o seu plano</h2>
+    <p class="sub2">Acesso imediato após a compra · Garantia de 7 dias em todos os planos</p>
+
+    <div class="planos">
+
+      <!-- BÁSICO -->
+      <div class="plano">
+        <p class="plano-nome">Básico</p>
+        <p class="de">De R$67</p>
+        <p class="valor"><sup>R$</sup>19<sup style="font-size:1rem">,99</sup></p>
+        <p class="parcelamento">pagamento único</p>
+        <ul class="inclui-lista">
+          <li>Guia Método Quita (PDF)</li>
+          <li class="nao">Planilha de Negociação</li>
+          <li class="nao">Script de Negociação</li>
+          <li class="nao">Suporte por e-mail</li>
+        </ul>
+        <a href="https://pay.kiwify.com.br/lnjf0PF" class="btn-cta">Começar com o Básico →</a>
+      </div>
+
+      <!-- INTERMEDIÁRIO -->
+      <div class="plano destaque">
+        <div class="tag-popular">⭐ Mais escolhido</div>
+        <p class="plano-nome">Intermediário</p>
+        <p class="de">De R$127</p>
+        <p class="valor"><sup>R$</sup>37</p>
+        <p class="parcelamento">ou 2x de R$19,50 no cartão</p>
+        <ul class="inclui-lista">
+          <li>Guia Método Quita (PDF)</li>
+          <li>Planilha de Negociação</li>
+          <li class="nao">Script de Negociação</li>
+          <li class="nao">Suporte por e-mail</li>
+        </ul>
+        <a href="https://pay.kiwify.com.br/QRryAm0" class="btn-cta">Quero o Intermediário →</a>
+      </div>
+
+      <!-- AVANÇADO -->
+      <div class="plano">
+        <p class="plano-nome">Avançado</p>
+        <p class="de">De R$197</p>
+        <p class="valor"><sup>R$</sup>67</p>
+        <p class="parcelamento">ou 3x de R$23,80 no cartão</p>
+        <ul class="inclui-lista">
+          <li>Guia Método Quita (PDF)</li>
+          <li>Planilha de Negociação</li>
+          <li>Script de Negociação</li>
+          <li>Bônus: Calculadora de Renegociação</li>
+        </ul>
+        <a href="https://pay.kiwify.com.br/YVI6lS8" class="btn-cta">Quero o Avançado →</a>
+      </div>
+
     </div>
+    <p class="seguro">🔒 Pagamento seguro via Pix, cartão ou boleto</p>
   </section>
 
   <!-- FAQ -->
